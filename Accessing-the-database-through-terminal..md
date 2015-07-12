@@ -56,6 +56,7 @@ With the above class, you could execute the following SQL queries:
     SELECT * FROM analysis_variantannotation WHERE gene='mecA';
     SELECT gene FROM analysis_variantannotation;
     SELECT locus_tag FROM analysis_variantannotation WHERE id > 100;
+    SELECT gene FROM analysis_variantannotation LIMIT 10;
 
 A few notes:
 
@@ -69,4 +70,3 @@ A few notes:
    
     # In the database the reference field would be accessed like so:
     SELECT reference_id FROM analysis_variantannotation WHERE gene='mecA'
-
