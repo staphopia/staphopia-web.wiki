@@ -41,5 +41,15 @@
      261953338 | 1287.770 |          3 |          5 |   5065 |      10911 | [2] | [0, 46] | 1.000 | 46 | 99 | 1/1 | 36.340 | [1316, 114, 0] | 27.990
 
 ### Pulling Sample id, tag and strain for NARSA strains
+
     # 'ILIKE' --> case insensitive
     SELECT id, sample_tag, strain FROM samples_sample WHERE comments ILIKE '%NARSA%';
+      id   |  sample_tag  | strain
+    -------+--------------+--------
+     13934 | tread_000001 | NRS218
+     13935 | tread_000002 | NRS178
+     13936 | tread_000003 | NRS073
+     13937 | tread_000004 | NRS211
+     13938 | tread_000005 | NRS239
+     13939 | tread_000006 | NRS174
+    ...
