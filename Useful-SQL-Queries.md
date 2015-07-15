@@ -40,6 +40,6 @@
      261953335 | 1281.770 |          3 |          5 |   4921 |      10911 | [2] | [0, 43] | 1.000 | 43 | 99 | 1/1 |  37.000 | [1310, 114, 0] | 29.810
      261953338 | 1287.770 |          3 |          5 |   5065 |      10911 | [2] | [0, 46] | 1.000 | 46 | 99 | 1/1 | 36.340 | [1316, 114, 0] | 27.990
 
-# Pulling Sample id and tag for NARSA strains
+### Pulling Sample id and tag for NARSA strains
     # 'ILIKE' --> case insensitive
     SELECT id, sample_tag FROM samples_sample WHERE comments ILIKE '%NARSA%';
