@@ -53,3 +53,16 @@
      13938 | tread_000005 | NRS239
      13939 | tread_000006 | NRS174
     ...
+
+###Sample ID from SRA study accession  
+
+([PRJNA239001](http://www.ncbi.nlm.nih.gov/sra/SRX477032[accn]) is the accession of the Alam 2014 Vancomycin sequence paper) 
+ 
+     SELECT experiment_accession,sample_accession,study_accession,scientific_name from ena_experiment WHERE      study_accession LIKE '%PRJNA239001%' LIMIT 5;
+     experiment_accession | sample_accession | study_accession |    scientific_name    
+    ----------------------+------------------+-----------------+-----------------------
+     SRX476966            | SAMN02649749     | PRJNA239001     | Staphylococcus aureus
+     SRX476967            | SAMN02649750     | PRJNA239001     | Staphylococcus aureus
+     SRX476964            | SAMN02649747     | PRJNA239001     | Staphylococcus aureus
+     SRX476965            | SAMN02649748     | PRJNA239001     | Staphylococcus aureus
+     SRX476962            | SAMN02649745     | PRJNA239001     | Staphylococcus aureus
