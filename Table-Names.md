@@ -394,7 +394,7 @@ Indexes:
     Column    |           Type           |                            Modifiers                            | Storage |
 --------------|--------------------------|-----------------------------------------------------------------|---------|
  id           | integer                  | not null default nextval('mlst_sequencetypes_id_seq'::regclass) | plain   |
- ST           | integer                  | not null                                                        | plain   |
+ st           | integer                  | not null                                                        | plain   |
  arcc         | integer                  | not null                                                        | plain   |
  aroe         | integer                  | not null                                                        | plain   |
  glpf         | integer                  | not null                                                        | plain   |
@@ -414,7 +414,7 @@ Indexes:
    Column    |     Type      |                        Modifiers                        | Storage  |
 -------------|---------------|---------------------------------------------------------|----------|
  id          | integer       | not null default nextval('mlst_srst2_id_seq'::regclass) | plain    |
- ST          | text          | not null                                                | extended |
+ st          | text          | not null                                                | extended |
  arcc        | text          | not null                                                | extended |
  aroe        | text          | not null                                                | extended |
  glpf        | text          | not null                                                | extended |
