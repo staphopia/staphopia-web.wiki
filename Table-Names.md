@@ -6,50 +6,50 @@ This page provides a brief overview for each table within the Staphopia database
     - [assembly_stats](#assembly_stats)
 
 - ENA Information
-    - [ena_experiment](.#ena_experiment)
-    - [ena_publication](.#ena_publication)
-    - [ena_run](.#ena_run)
-    - [ena_study](.#ena_study)
-    - [ena_tosample](.#ena_tosample)
+    - [ena_experiment](#ena_experiment)
+    - [ena_publication](#ena_publication)
+    - [ena_run](#ena_run)
+    - [ena_study](#ena_study)
+    - [ena_tosample](#ena_tosample)
 
 - Gene Information (Annotations)
-    - [gene_clustermembers](.#gene_clustermembers)
-    - [gene_clusters](.#gene_clusters)
-    - [gene_contigs](.#gene_contigs)
-    - [gene_features](.#gene_features)
-    - [gene_names](.#gene_names)
-    - [gene_organism](.#gene_organism)
-    - [gene_references](.#gene_references)
+    - [gene_clustermembers](#gene_clustermembers)
+    - [gene_clusters](#gene_clusters)
+    - [gene_contigs](#gene_contigs)
+    - [gene_features](#gene_features)
+    - [gene_names](#gene_names)
+    - [gene_organism](#gene_organism)
+    - [gene_references](#gene_references)
 
 - K-mers
-    - [kmer_binary](.#kmer_binary)
-    - [kmer_count](.#kmer_count)
-    - [kmer_total](.#kmer_total)
+    - [kmer_binary](#kmer_binary)
+    - [kmer_count](#kmer_count)
+    - [kmer_total](#kmer_total)
 
 - MLST
-    - [mlst_blast](.#mlst_blast)
-    - [mlst_sequencetypes](.#mlst_sequencetypes)
-    - [mlst_srst2](.#mlst_srst2)
+    - [mlst_blast](#mlst_blast)
+    - [mlst_sequencetypes](#mlst_sequencetypes)
+    - [mlst_srst2](#mlst_srst2)
 
 - Sample Information
-    - [sample_metadata](.#sample_metadata)
-    - [sample_pipeline](.#sample_pipeline)
-    - [sample_upload](.#sample_upload)
+    - [sample_metadata](#sample_metadata)
+    - [sample_pipeline](#sample_pipeline)
+    - [sample_upload](#sample_upload)
 
 - Sequence Quality
-    - [sequence_quality](.#sequence_quality)
+    - [sequence_quality](#sequence_quality)
 
 - Variant (SNP/InDel Calls)
-    - [variant_annotation](.#variant_annotation)
-    - [variant_comment](.#variant_comment)
-    - [variant_confidence](.#variant_confidence)
-    - [variant_counts](.#variant_counts)
-    - [variant_filter](.#variant_filter)
-    - [variant_indel](.#variant_indel)
-    - [variant_reference](.#variant_reference)
-    - [variant_snp](.#variant_snp)
-    - [variant_toindel](.#variant_toindel)
-    - [variant_tosnp](.#variant_tosnp)
+    - [variant_annotation](#variant_annotation)
+    - [variant_comment](#variant_comment)
+    - [variant_confidence](#variant_confidence)
+    - [variant_counts](#variant_counts)
+    - [variant_filter](#variant_filter)
+    - [variant_indel](#variant_indel)
+    - [variant_reference](#variant_reference)
+    - [variant_snp](#variant_snp)
+    - [variant_toindel](#variant_toindel)
+    - [variant_tosnp](#variant_tosnp)
 
 #### Assembly
 
