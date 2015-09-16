@@ -3,7 +3,7 @@ This page provides a brief overview for each table within the Staphopia database
 ### Staphopia Tables
 
 - Assembly
-    - [assembly_stats](.#assembly_stats)
+    - [assembly_stats](#assembly_stats)
 
 - ENA Information
     - [ena_experiment](.#ena_experiment)
