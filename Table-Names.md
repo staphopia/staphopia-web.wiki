@@ -414,7 +414,9 @@ Indexes:
    Column    |     Type      |                        Modifiers                        | Storage  |
 -------------|---------------|---------------------------------------------------------|----------|
  id          | integer       | not null default nextval('mlst_srst2_id_seq'::regclass) | plain    |
- st          | text          | not null                                                | extended |
+ st_original | text          | not null                                                | extended |
+ st_stripped | integer       | not null                                                | plain    |
+ is_exact    | boolean       | not null                                                | plain    |
  arcc        | text          | not null                                                | extended |
  aroe        | text          | not null                                                | extended |
  glpf        | text          | not null                                                | extended |
@@ -431,6 +433,8 @@ Indexes:
     Indexes:
         "mlst_srst2_pkey" PRIMARY KEY, btree (id)
         "mlst_srst2_sample_id_key" UNIQUE CONSTRAINT, btree (sample_id)
+        "mlst_srst2_1bd961ca" btree (st_stripped)
+        "mlst_srst2_1ab40400" btree (is_exact)
 
 
 #### Sample Information
