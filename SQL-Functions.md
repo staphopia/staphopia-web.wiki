@@ -1,4 +1,61 @@
-### Top Sequencing Centers
+# Functions
+
+[snp_counts](#snp_counts)
+
+[top_sequencing_centers](#top_sequencing_centers)
+
+
+---
+
+### snp_counts
+Compare SNP counts of all samples against a subset of samples
+
+###### Function Code
+
+```
+
+CREATE OR REPLACE FUNCTION snp_counts(_sample_array int[])
+    RETURNS TABLE (
+        snp_id   int,
+        all_count   int,
+        subset_count   bigint
+    ) AS $func$
+BEGIN
+
+   RETURN QUERY
+   SELECT c.snp_id, c.count, t.count_snp 
+   FROM variant_snpcounts c 
+   RIGHT JOIN (SELECT v.snp_id, count(v.snp_id) AS count_snp 
+               FROM variant_tosnp v
+               WHERE sample_id = ANY(_sample_array)
+               GROUP BY v.snp_id) t
+   ON t.snp_id=c.snp_id;
+
+END
+$func$  LANGUAGE plpgsql;
+
+```
+
+###### Example usage
+
+```
+select * from snp_counts(ARRAY(x,y,z,...));
+```
+
+Compare SNP counts of ST5 samples
+
+```
+SELECT * from snp_counts(
+    (SELECT array(SELECT ("sample_id") 
+                  FROM mlst_srst2 
+                  WHERE st_stripped=5 and is_exact=True)
+    )
+);
+```
+
+---
+
+### top_sequencing_centers
 Returns the sequencing center and count of samples.
 
 ###### Function Code
