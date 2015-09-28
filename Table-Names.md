@@ -44,6 +44,7 @@ This page provides a brief overview for each table within the Staphopia database
     - [variant_comment](#variant_comment)
     - [variant_confidence](#variant_confidence)
     - [variant_counts](#variant_counts)
+    - [variant_snpcounts](#variant_snpcounts)
     - [variant_filter](#variant_filter)
     - [variant_indel](#variant_indel)
     - [variant_reference](#variant_reference)
@@ -637,6 +638,19 @@ Indexes:
         "variant_filter_pkey" PRIMARY KEY, btree (id)
         "variant_filter_name_key" UNIQUE CONSTRAINT, btree (name)
         "variant_filter_name_400bafac6f2822a6_like" btree (name text_pattern_ops)
+
+
+###### variant_snpcounts
+
+ Column |  Type   |                           Modifiers                            | Storage |
+--------|---------|----------------------------------------------------------------|---------|
+ id     | integer | not null default nextval('variant_snpcounts_id_seq'::regclass) | plain   |
+ count  | integer | not null                                                       | plain   |
+ snp_id | integer | not null                                                       | plain   |
+    Indexes:
+        "variant_snpcounts_pkey" PRIMARY KEY, btree (id)
+        "variant_snpcounts_c57207ae" btree (snp_id)
+        "variant_snpcounts_e2942a04" btree (count)
 
 
 ###### variant_indel
