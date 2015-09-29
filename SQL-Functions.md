@@ -69,11 +69,16 @@ CREATE OR REPLACE FUNCTION top_sequencing_centers(_limit int)
 BEGIN
 
    RETURN QUERY
-   SELECT s.sequencing_center, count(s.sequencing_center) 
-   FROM sample_metadata s
-   GROUP BY s.sequencing_center 
-   ORDER BY count DESC
-   LIMIT _limit;
+   SELECT cn.name, sm.center_count
+   FROM ena_centernames cn
+   RIGHT JOIN (SELECT s.sequencing_center, count(s.sequencing_center) AS center_count
+               FROM sample_metadata s
+               GROUP BY s.sequencing_center 
+               ORDER BY center_count DESC
+               LIMIT _limit) sm
+   ON sm.sequencing_center=cn.ena_name
+   ORDER BY sm.center_count DESC;
+
 
 END
 $func$  LANGUAGE plpgsql;
