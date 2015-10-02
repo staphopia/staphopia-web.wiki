@@ -4,6 +4,7 @@
 
 [top_sequencing_centers](#top_sequencing_centers)
 
+[top_sequence_types](#top_sequence_types)
 
 ---
 
@@ -114,4 +115,30 @@ staphopia=> select * from top_sequencing_centers(1);
  sequencing_center | count
 -------------------+-------
  SC                | 17237
+```
+
+---
+
+### top_sequence_types
+
+###### Function Code
+
+```
+CREATE OR REPLACE FUNCTION top_sequence_types(_limit int)
+    RETURNS TABLE (
+        sequence_type   int,
+        count   bigint
+    ) AS $func$
+BEGIN
+
+    RETURN QUERY
+    SELECT m.st_stripped, count(m.st_stripped)
+    FROM mlst_srst2 m
+    WHERE is_exact=True 
+    GROUP BY st_stripped 
+    ORDER BY count DESC 
+    LIMIT _limit;
+
+END
+$func$  LANGUAGE plpgsql;
 ```
