@@ -38,28 +38,47 @@ bwa samse -f OUTPUT_SAM {REFERENCE} {INPUT_SAI} {INPUT_FASTQ}
 ### Step 2: Mark Duplicates
 ##### [Picard Tools - AddOrReplaceReadGroups](http://broadinstitute.github.io/picard/command-line-overview.html#AddOrReplaceReadGroups)
 ```
-java -Xmx4g -jar AddOrReplaceReadGroups INPUT={INPUT_SAM} OUTPUT={SORTED_BAM} \
-                                        SORT_ORDER=coordinate RGID=GATK \
-                                        RGLB=GATK RGPL=Illumina RGSM=GATK \
-                                        RGPU=GATK VALIDATION_STRINGENCY=LENIENT
+java -Xmx4g -jar AddOrReplaceReadGroups \
+    INPUT={INPUT_SAM} \
+    OUTPUT={SORTED_BAM} \
+    SORT_ORDER=coordinate \
+    RGID='GATK' \
+    RGLB='GATK' \
+    RGPL='Illumina' \
+    RGSM='GATK' \
+    RGPU='GATK' \
+    VALIDATION_STRINGENCY=LENIENT
 ```
 ##### [Picard Tools - MarkDuplicates](http://broadinstitute.github.io/picard/command-line-overview.html#MarkDuplicates)
 ```
-java -Xmx4g -jar MarkDuplicates INPUT={SORTED_BAM} OUTPUT={DEDUPED_BAM} METRICS_FILE={METRICS_FILE} \
-                                ASSUME_SORTED=true REMOVE_DUPLICATES=false VALIDATION_STRINGENCY=LENIENT
+java -Xmx4g -jar MarkDuplicates \
+    INPUT={SORTED_BAM} \
+    OUTPUT={DEDUPED_BAM} \
+    METRICS_FILE={METRICS_FILE} \
+    ASSUME_SORTED=true \
+    REMOVE_DUPLICATES=false \
+    VALIDATION_STRINGENCY=LENIENT
 ```
 
 ### Step 3: Realign InDels
 ##### [GATK - RealignerTargetCreator](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_indels_RealignerTargetCreator.php)
 ```
-java -Xmx4g -jar GenomeAnalysisTK.jar -T RealignerTargetCreator -R {REFERENCE} -I {DEDUPED_BAM} 
-                                      -o intervals.list
+java -Xmx4g -jar GenomeAnalysisTK.jar \
+    -T RealignerTargetCreator \
+    -R {REFERENCE} \
+    -I {DEDUPED_BAM} \
+    -o intervals.list
 ```
 
 ##### [GATK - IndelRealigner](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_indels_IndelRealigner.php)
 ```
-java -Xmx4g -jar GenomeAnalysisTK.jar -T IndelRealigner -R {REFERENCE} -I {DEDUPED_BAM} \ 
-                                      -targetIntervals intervals.list -o {REALIGNED_BAM}
+java -Xmx4g -jar GenomeAnalysisTK.jar \
+    -T IndelRealigner \
+    -R {REFERENCE} \
+    -I {DEDUPED_BAM} \
+    -o {REALIGNED_BAM} \
+    -targetIntervals intervals.list
+                                       
 ```
 
 ### Step 4: Recalibrate Bases
@@ -69,8 +88,14 @@ We have opted to skip this step in the GATK Best Practices workflow. This is due
 ### Step 5: Call Variants
 ##### [GATK - HaplotypeCaller](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_haplotypecaller_HaplotypeCaller.php)
 ```
-java -Xmx4g -jar GenomeAnalysisTK.jar -T HaplotypeCaller -R {REFERENCE} -I {REALIGNED_BAM} \
-                                      -o {OUTPUT_VCF} -ploidy 1 -stand_call_conf 30.0 \
-                                      -stand_emit_conf 10.0 -rf BadCigar 
+java -Xmx4g -jar GenomeAnalysisTK.jar \
+    -T HaplotypeCaller \
+    -R {REFERENCE} \
+    -I {REALIGNED_BAM} \
+    -o {OUTPUT_VCF} \
+    -ploidy 1 \
+    -stand_call_conf 30.0 \
+    -stand_emit_conf 10.0 \
+    -rf BadCigar 
 ```
 ### Step 6: Filter and Annotate Variants
