@@ -75,8 +75,7 @@ java -Xmx4g -jar GenomeAnalysisTK.jar -T IndelRealigner \
     -R {REFERENCE} \
     -I {DEDUPED_BAM} \
     -o {REALIGNED_BAM} \
-    -targetIntervals intervals.list
-                                       
+    -targetIntervals intervals.list                             
 ```
 
 ### Step 4: Recalibrate Bases
