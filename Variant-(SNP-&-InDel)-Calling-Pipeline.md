@@ -38,9 +38,10 @@ bwa samse -f OUTPUT_SAM {REFERENCE} {INPUT_SAI} {INPUT_FASTQ}
 ### Step 2: Mark Duplicates
 ##### [Picard Tools - AddOrReplaceReadGroups](http://broadinstitute.github.io/picard/command-line-overview.html#AddOrReplaceReadGroups)
 ```
-java -Xmx4g -jar AddOrReplaceReadGroups INPUT={INPUT_SAM} OUTPUT={SORTED_BAM} SORT_ORDER=coordinate \
-                                        RGID=GATK RGLB=GATK RGPL=Illumina RGSM=GATK RGPU=GATK \
-                                        VALIDATION_STRINGENCY=LENIENT
+java -Xmx4g -jar AddOrReplaceReadGroups INPUT={INPUT_SAM} OUTPUT={SORTED_BAM} \
+                                        SORT_ORDER=coordinate RGID=GATK \
+                                        RGLB=GATK RGPL=Illumina RGSM=GATK \
+                                        RGPU=GATK VALIDATION_STRINGENCY=LENIENT
 ```
 ##### [Picard Tools - MarkDuplicates](http://broadinstitute.github.io/picard/command-line-overview.html#MarkDuplicates)
 ```
