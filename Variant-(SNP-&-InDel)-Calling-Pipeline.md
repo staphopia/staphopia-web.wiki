@@ -80,8 +80,7 @@ java -Xmx4g -jar GenomeAnalysisTK.jar -T IndelRealigner \
 ```
 
 ### Step 4: Recalibrate Bases
-We have opted to skip this step in the GATK Best Practices workflow. This is due to the requirement of known variant sites and a minimum of 100 million base pairs in the input sequence. 
-
+Due to a few requirements (known variant sites and minimum number of base pairs) we have opted to skip this step in the GATK Best Practices workflow.
 
 ### Step 5: Call Variants
 ##### [GATK - HaplotypeCaller](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_haplotypecaller_HaplotypeCaller.php)
@@ -95,4 +94,6 @@ java -Xmx4g -jar GenomeAnalysisTK.jar -T HaplotypeCaller \
     -stand_emit_conf 10.0 \
     -rf BadCigar 
 ```
-### Step 6: Filter and Annotate Variants
+### Step 6: Filter Variants
+
+### Step 7: Annotate Variants
