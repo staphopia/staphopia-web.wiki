@@ -16,7 +16,7 @@ Part of the Staphopia pipeline is variant discovery, both SNPs and InDels. [*Sta
     - VariantFiltration
 - [vcf-annotator](https://github.com/rpetit3/vcf-annotator)
 
-### Step 1: Sequence Alignment to [*Staphylococcus aures* N315](http://www.ncbi.nlm.nih.gov/nuccore/NC_002745.2)
+### Step 1: Alignment against [*Staphylococcus aures* N315](http://www.ncbi.nlm.nih.gov/nuccore/NC_002745.2)
 Reads from the input FASTQ file are aligned to a BWA index of N315. Depending on the average read length of the input sequences either *bwa mem* (>70bp) or *bwa aln* (<=70bp) is used. In both cases the reads are mapped as single-end reads, as the paired-end status is not always available.
 
 ##### Mean Read Length > 70bp: bwa mem
