@@ -63,8 +63,7 @@ java -Xmx4g -jar MarkDuplicates \
 ### Step 3: Realign InDels
 ##### [GATK - RealignerTargetCreator](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_indels_RealignerTargetCreator.php)
 ```
-java -Xmx4g -jar GenomeAnalysisTK.jar \
-    -T RealignerTargetCreator \
+java -Xmx4g -jar GenomeAnalysisTK.jar -T RealignerTargetCreator \
     -R {REFERENCE} \
     -I {DEDUPED_BAM} \
     -o intervals.list
@@ -72,8 +71,7 @@ java -Xmx4g -jar GenomeAnalysisTK.jar \
 
 ##### [GATK - IndelRealigner](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_indels_IndelRealigner.php)
 ```
-java -Xmx4g -jar GenomeAnalysisTK.jar \
-    -T IndelRealigner \
+java -Xmx4g -jar GenomeAnalysisTK.jar -T IndelRealigner \
     -R {REFERENCE} \
     -I {DEDUPED_BAM} \
     -o {REALIGNED_BAM} \
@@ -88,8 +86,7 @@ We have opted to skip this step in the GATK Best Practices workflow. This is due
 ### Step 5: Call Variants
 ##### [GATK - HaplotypeCaller](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_haplotypecaller_HaplotypeCaller.php)
 ```
-java -Xmx4g -jar GenomeAnalysisTK.jar \
-    -T HaplotypeCaller \
+java -Xmx4g -jar GenomeAnalysisTK.jar -T HaplotypeCaller \
     -R {REFERENCE} \
     -I {REALIGNED_BAM} \
     -o {OUTPUT_VCF} \
