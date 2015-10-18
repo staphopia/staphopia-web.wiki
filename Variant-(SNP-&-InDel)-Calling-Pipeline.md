@@ -93,6 +93,30 @@ java -Xmx4g -jar GenomeAnalysisTK.jar -T HaplotypeCaller \
     -stand_emit_conf 10.0 \
     -rf BadCigar 
 ```
+
 ### Step 6: Filter Variants
+##### [GATK - VariantFiltration](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_filters_VariantFiltration.php)
+```
+java -Xmx4g -jar GenomeAnalysisTK.jar -T VariantFiltration \
+    -R {REFERENCE} \
+    -V {INPUT_VCF} \
+    -o {FILTERED_VCF} \
+    --clusterSize 3 \
+    --clusterWindowSize 10 \
+    --filterExpression 'DP < 9 && AF < 0.7' \
+    --filterName 'Fail' \
+    --filterExpression 'DP > 9 && AF >= 0.7 && AF < 0.95' \
+    --filterName 'Pass' \
+    --filterExpression 'DP > 9 && AF >= 0.95' \
+    --filterName 'SuperPass' \
+    --filterExpression 'QUAL < 20' \
+    --filterName 'Low Quality' \
+    --filterExpression 'GQ < 20' \
+    --filterName 'Low GQ' 
+```
 
 ### Step 7: Annotate Variants
+##### [VCF-Annotator](https://github.com/rpetit3/vcf-annotator)
+```
+vcf_annotator --gb {REFERENCE_GENBANK} --vcf {FILTERED_VCF} > {ANNOTATED_VCF}
+```
