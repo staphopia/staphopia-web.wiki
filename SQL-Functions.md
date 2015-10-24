@@ -6,6 +6,8 @@
 
 [top_sequence_types](#top_sequence_types)
 
+[sccmec_status_by_st](#sccmec_status_by_st)
+
 ---
 
 ### snp_counts
@@ -138,6 +140,34 @@ BEGIN
     GROUP BY st_stripped 
     ORDER BY count DESC 
     LIMIT _limit;
+
+END
+$func$  LANGUAGE plpgsql;
+```
+
+### sccmec_status_by_st
+
+###### Function Code
+
+```
+CREATE OR REPLACE FUNCTION sccmec_status_by_st(_sequence_type int)
+    RETURNS TABLE (
+        sample_tag   text,
+        st   int,
+        meca_coverage   decimal,
+        is_exact   boolean
+    ) AS $func$
+BEGIN
+
+    RETURN QUERY
+    SELECT DISTINCT ON (sa.id) 
+        sa.sample_tag, m.st_stripped as st, s.meca_total, m.is_exact
+    FROM mlst_srst2 m
+    LEFT JOIN sccmec_coverage s
+    ON m.sample_id=s.sample_id
+    LEFT JOIN sample_metadata sa
+    ON m.sample_id=sa.id
+    WHERE m.st_stripped=_sequence_type;
 
 END
 $func$  LANGUAGE plpgsql;
