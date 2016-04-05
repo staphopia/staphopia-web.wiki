@@ -17,8 +17,15 @@ Expect Following Warning: ...SSLContext object is not available. This prevents u
 
     sudo -H pip install --upgrade requests[security]
 
+#### Add Staphopia User (optional)
+This step is optional, but the config files are setup for '/home/staphopia'. You will need to change accordingly.
+
+    sudo -H useradd -d /home/staphopia -m -s /bin/bash -U staphopia
+
 #### Clone the staphopia.com repository
 
+    # As staphopia user
+    cd
     git clone git@github.com:Read-Lab-Confederation/staphopia.com.git
     cd staphopia.com
     pip install --user -r requirements.txt
