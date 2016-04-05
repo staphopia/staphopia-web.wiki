@@ -18,7 +18,7 @@ Expect Following Warning: ...SSLContext object is not available. This prevents u
     sudo -H pip install --upgrade requests[security]
 
 #### Add Staphopia User (optional)
-This step is optional, but the config files are setup for '/home/staphopia'. You will need to change accordingly.
+This step is optional, but the config files are setup for `/home/staphopia`. You will need to change accordingly.
 
     sudo -H useradd -d /home/staphopia -m -s /bin/bash -U staphopia
 
