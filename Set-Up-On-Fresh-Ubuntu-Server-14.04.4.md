@@ -30,3 +30,21 @@ This step is optional, but the config files are setup for `/home/staphopia`. You
     cd staphopia.com
     pip install --user -r requirements.txt
 
+#### Starting Django
+  
+    # nginx
+    # Generate self signed certificate (staphopia.com has a legit certificate!)
+    openssl req -x509 -nodes -newkey rsa:2048 -keyout dev-staphopia.key -out dev-staphopia.crt -days 2000
+    sudo mkdir -p /etc/ssl/staphopia/
+    sudo mv dev-staphopia.key /etc/ssl/staphopia/
+    sudo mv dev-staphopia.crt /etc/ssl/staphopia/
+    sudo ln -s /home/staphopia/staphopia.com/config/nginx_static.conf /etc/nginx/sites-enabled/staphopia
+    sudo service nginx restart
+
+    # supervisor
+    sudo ln -s /home/staphopia/staphopia.com/config/supervisor.gunicorn.conf /etc/supervisor/conf.d/supervisor.gunicorn.conf
+    sudo supervisorctl reread
+    sudo supervisorctl update
+    sudo service supervisor stop
+    sudo service supervisor start
+
