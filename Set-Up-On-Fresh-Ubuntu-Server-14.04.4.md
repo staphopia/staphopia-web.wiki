@@ -48,3 +48,9 @@ This step is optional, but the config files are setup for `/home/staphopia`. You
     sudo service supervisor stop
     sudo service supervisor start
 
+### Initialize some tables
+
+    cd /home/staphopia/staphopia.com/
+
+    # SCCmec mecA positions
+    ./manage.py insert_cassettes ~/analysis-pipeline/data/sccmec/sccmec_cassettes.fasta ~/analysis-pipeline/data/sccmec/sccmec_cassettes_meca.txt
