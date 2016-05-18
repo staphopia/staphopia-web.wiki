@@ -4,7 +4,7 @@ Here is a list of published studies loaded in the database.
 
 | tag | Description |
 |-----------|-------|
-| chicago-usa300-2015 | Transmission and microevolution of USA300 in households ([more info](#transmission-and-microevolution-of-usa300-in-households)) |
+| chicago-usa300-2015 | Transmission and evolution of USA300 in households ([more info](#transmission-and-microevolution-of-usa300-in-households)) |
 
 
 ## Descriptions of Published Studies
