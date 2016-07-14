@@ -6,7 +6,7 @@
 ### Prerequisite `apt-get install` Commands
 
     sudo apt-get update
-    sudo apt-get install postgresql-9.5 postgresql-contrib-9.5 postgresql-server-dev-9.5 python-dev nginx graphviz libxml2-dev libxslt1-dev libgraphviz-dev pkg-config
+    sudo apt-get install postgresql-9.5 postgresql-contrib-9.5 postgresql-server-dev-9.5 python-dev nginx graphviz libxml2-dev libxslt1-dev libgraphviz-dev pkg-config gettext
 
 ### Latest version of pip via easy_install 
 Expect Following Warning: ...SSLContext object is not available. This prevents urllib3... Python is not at least 2.7.9
