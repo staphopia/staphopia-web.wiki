@@ -67,6 +67,7 @@ node.name: NODE_NAME
 ```
 
 ##### Edit /etc/elasticsearch/jvm.options
+See the following [ES JVM Options](https://www.elastic.co/guide/en/elasticsearch/reference/current/heap-size.html)
 ```
 # CHANGE 
 -Xms2g
