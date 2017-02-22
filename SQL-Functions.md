@@ -64,24 +64,36 @@ Returns the sequencing center and count of samples.
 ###### Function Code
 
 ```
-CREATE OR REPLACE FUNCTION top_sequencing_centers(_limit int)
+CREATE OR REPLACE FUNCTION top_sequencing_centers(_published boolean default FALSE)
     RETURNS TABLE (
         sequencing_center   text,
         count   bigint
     ) AS $func$
 BEGIN
-
-   RETURN QUERY
-   SELECT cn.name, sm.center_count
-   FROM ena_centernames cn
-   RIGHT JOIN (SELECT s.sequencing_center, count(s.sequencing_center) AS center_count
-               FROM sample_metadata s
-               GROUP BY s.sequencing_center 
-               ORDER BY center_count DESC
-               LIMIT _limit) sm
-   ON sm.sequencing_center=cn.ena_name
-   ORDER BY sm.center_count DESC;
-
+   IF _published = TRUE THEN
+        RETURN QUERY
+        SELECT cn.name, count(cn.name) as center_count
+        FROM ena_centernames cn
+        RIGHT JOIN (
+            SELECT s.center_name
+            FROM ena_experiment s
+            WHERE s.experiment_accession IN (
+                SELECT DISTINCT p.experiment_accession FROM ena_topublication p
+            )
+        ) sm
+        ON sm.center_name=cn.ena_name
+        GROUP BY cn.name
+        ORDER BY center_count DESC;
+   ELSE
+       RETURN QUERY
+       SELECT cn.name, count(cn.name) as center_count
+       FROM ena_centernames cn
+       RIGHT JOIN (SELECT s.center_name
+                   FROM ena_experiment s) sm
+       ON sm.center_name=cn.ena_name
+       GROUP BY cn.name
+       ORDER BY center_count DESC;
+   END IF;
 
 END
 $func$  LANGUAGE plpgsql;
@@ -90,7 +102,7 @@ $func$  LANGUAGE plpgsql;
 ###### Example Usage
 
 ```
-select * from top_sequencing_centers(NUMBER_OF_ENTRIES_TO_RETURN);
+select * from top_sequencing_centers();
 ```
 
 Return top 10 sequencing centers
