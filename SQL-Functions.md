@@ -138,20 +138,29 @@ staphopia=> select * from top_sequencing_centers(1);
 ###### Function Code
 
 ```
-CREATE OR REPLACE FUNCTION top_sequence_types(_limit int)
+CREATE OR REPLACE FUNCTION top_sequence_types(_limit int default 10, _published boolean default FALSE)
     RETURNS TABLE (
         sequence_type   int,
         count   bigint
     ) AS $func$
 BEGIN
-
-    RETURN QUERY
-    SELECT m.st_stripped, count(m.st_stripped)
-    FROM mlst_srst2 m
-    WHERE is_exact=True 
-    GROUP BY st_stripped 
-    ORDER BY count DESC 
-    LIMIT _limit;
+    IF _published = TRUE THEN
+        RETURN QUERY
+        SELECT m.st_stripped, count(m.st_stripped)
+        FROM mlst_srst2 m
+        WHERE is_exact=True AND sample_id IN (SELECT id FROM sample_sample WHERE is_published=TRUE)
+        GROUP BY st_stripped 
+        ORDER BY count DESC 
+        LIMIT _limit;
+    ELSE
+        RETURN QUERY
+        SELECT m.st_stripped, count(m.st_stripped)
+        FROM mlst_srst2 m
+        WHERE is_exact=True 
+        GROUP BY st_stripped 
+        ORDER BY count DESC 
+        LIMIT _limit;
+    END IF;
 
 END
 $func$  LANGUAGE plpgsql;
