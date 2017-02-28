@@ -193,3 +193,57 @@ BEGIN
 END
 $func$  LANGUAGE plpgsql;
 ```
+
+### Illumina Total By Year
+```
+CREATE OR REPLACE FUNCTION illumina_by_year()
+    RETURNS TABLE (
+        year   int,
+        total   bigint
+    ) AS $func$
+BEGIN
+    RETURN QUERY
+    select (first_year :: int), count(first_year) 
+    from (
+        select extract(year from date(first_public)) AS first_year
+        from ena_run 
+        where experiment_accession IN (
+            SELECT experiment_accession 
+            from ena_experiment 
+            where instrument_platform='ILLUMINA'
+        )
+        order by first_year
+    ) AS first_year 
+    group by first_year;
+END
+$func$  LANGUAGE plpgsql;
+```
+
+
+### Published Illumina By Year
+```
+CREATE OR REPLACE FUNCTION published_illumina_by_year()
+    RETURNS TABLE (
+        year   int,
+        total   bigint
+    ) AS $func$
+BEGIN
+    RETURN QUERY
+    select (first_year :: int), count(first_year) 
+    from (
+        select extract(year from date(first_public)) as first_year
+        from ena_run 
+        where experiment_accession IN (
+            SELECT experiment_accession 
+            from ena_experiment 
+            where instrument_platform='ILLUMINA' AND experiment_accession IN (
+                SELECT distinct experiment_accession 
+                from ena_topublication
+            )
+        )
+        order by first_year
+    ) as first_year 
+    group by first_year;
+END
+$func$  LANGUAGE plpgsql;
+```
