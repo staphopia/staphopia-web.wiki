@@ -247,3 +247,29 @@ BEGIN
 END
 $func$  LANGUAGE plpgsql;
 ```
+
+### Cluster Counts
+CREATE OR REPLACE FUNCTION cluster_counts(_sample_array int[])
+    RETURNS TABLE (
+        cluster_size   bigint,
+        count   bigint
+    ) AS $func$
+BEGIN
+
+    RETURN QUERY
+    SELECT r.cluster_size, count(r.cluster_size)
+    FROM (
+        SELECT count(cluster_id) AS cluster_size
+        FROM (
+            SELECT g.sample_id, g.cluster_id
+            FROM gene_features g
+            WHERE sample_id = ANY(_sample_array) AND "is_tRNA"=FALSE AND "is_rRNA"=FALSE
+            GROUP BY sample_id, cluster_id
+        ) t
+        GROUP BY cluster_id
+    ) r
+    GROUP BY r.cluster_size
+    ORDER by r.cluster_size ASC;
+
+END
+$func$  LANGUAGE plpgsql;
