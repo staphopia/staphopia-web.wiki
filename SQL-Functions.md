@@ -249,6 +249,7 @@ $func$  LANGUAGE plpgsql;
 ```
 
 ### Cluster Counts
+```
 CREATE OR REPLACE FUNCTION cluster_counts(_sample_array int[])
     RETURNS TABLE (
         cluster_size   bigint,
@@ -273,3 +274,128 @@ BEGIN
 
 END
 $func$  LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION assembly_stats_by_year(_scaffolds boolean default FALSE,
+                                                   _plasmids boolean default FALSE)
+    RETURNS TABLE (
+        year   numeric,
+        is_scaffolds   boolean,
+        is_plasmids   boolean,
+        total   bigint,
+        total_contig   numeric,
+        total_contig_length   numeric,
+        min_contig_length   numeric,
+        median_contig_length   numeric,
+        mean_contig_length   numeric,
+        max_contig_length   numeric,
+        n50_contig_length   numeric,
+        l50_contig_count   numeric,
+        ng50_contig_length   numeric,
+        lg50_contig_count   numeric,
+        contigs_greater_1k   numeric,
+        contigs_greater_10k   numeric,
+        contigs_greater_100k   numeric,
+        contigs_greater_1m   numeric,
+        percent_contigs_greater_1k   numeric,
+        percent_contigs_greater_10k   numeric,
+        percent_contigs_greater_100k   numeric,
+        percent_contigs_greater_1m   numeric,
+        contig_percent_a   numeric,
+        contig_percent_t   numeric,
+        contig_percent_g   numeric,
+        contig_percent_c   numeric,
+        contig_percent_n   numeric,
+        contig_non_acgtn   numeric,
+        num_contig_non_acgtn   numeric
+    ) AS $func$
+BEGIN
+    RETURN QUERY
+    SELECT EXTRACT(YEAR FROM m.first_public)::numeric AS year,
+        _scaffolds AS is_scaffolds,
+        _plasmids AS is_plasmids,
+        COUNT(EXTRACT(YEAR FROM m.first_public)) AS total,
+        ROUND(AVG(s.total_contig)::numeric,0) AS total_contig,
+        ROUND(AVG(s.total_contig_length)::numeric,0) AS total_contig_length,
+        ROUND(AVG(s.min_contig_length)::numeric,0) AS min_contig_length,
+        ROUND(AVG(s.median_contig_length)::numeric,0) AS median_contig_length,
+        ROUND(AVG(s.mean_contig_length)::numeric,0) AS mean_contig_length,
+        ROUND(AVG(s.max_contig_length)::numeric,0) AS max_contig_length,
+        ROUND(AVG(s.n50_contig_length)::numeric,0) AS n50_contig_length,
+        ROUND(AVG(s.l50_contig_count)::numeric,0) AS l50_contig_count,
+        ROUND(AVG(s.ng50_contig_length)::numeric,0) AS ng50_contig_length,
+        ROUND(AVG(s.lg50_contig_count)::numeric,0) AS lg50_contig_count,
+        ROUND(AVG(s.contigs_greater_1k)::numeric,0) AS contigs_greater_1k,
+        ROUND(AVG(s.contigs_greater_10k)::numeric,0) AS contigs_greater_10k,
+        ROUND(AVG(s.contigs_greater_100k)::numeric,0) AS contigs_greater_100k,
+        ROUND(AVG(s.contigs_greater_1m)::numeric,0) AS contigs_greater_1m,
+        ROUND(AVG(s.percent_contigs_greater_1k)::numeric,2) AS percent_contigs_greater_1k,
+        ROUND(AVG(s.percent_contigs_greater_10k)::numeric,2) AS percent_contigs_greater_10k,
+        ROUND(AVG(s.percent_contigs_greater_100k)::numeric,2) AS percent_contigs_greater_100k,
+        ROUND(AVG(s.percent_contigs_greater_1m)::numeric,2)  AS percent_contigs_greater_1m,
+        ROUND(AVG(s.contig_percent_a)::numeric,2) AS contig_percent_a,
+        ROUND(AVG(s.contig_percent_t)::numeric,2) AS contig_percent_t,
+        ROUND(AVG(s.contig_percent_g)::numeric,2) AS contig_percent_g,
+        ROUND(AVG(s.contig_percent_c)::numeric,2)  AS contig_percent_c,
+        ROUND(AVG(s.contig_percent_n)::numeric,2) AS contig_percent_n,
+        ROUND(AVG(s.contig_non_acgtn)::numeric,2) AS contig_non_acgtn,
+        ROUND(AVG(s.num_contig_non_acgtn)::numeric,0) AS num_contig_non_acgtn
+    FROM sample_metadata m
+    LEFT JOIN assembly_stats s
+    ON s.sample_id=m.sample_id
+    WHERE s.is_scaffolds=_scaffolds AND s.is_plasmids=_plasmids
+    GROUP BY year 
+    ORDER BY year ASC;
+END
+$func$  LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION sequencing_stats_by_year(_original boolean default FALSE)
+    RETURNS TABLE (
+        year   numeric,
+        is_original   boolean,
+        total   bigint,
+        total_bp   numeric,
+        coverage   numeric,
+        read_total   numeric,
+        read_min   numeric,
+        read_mean   numeric,
+        read_std   numeric,
+        read_median   numeric,
+        read_max   numeric,
+        read_25th   numeric,
+        read_75th   numeric,
+        qual_mean   numeric,
+        qual_std   numeric,
+        qual_median   numeric,
+        qual_25th   numeric,
+        qual_75th   numeric
+    ) AS $func$
+BEGIN
+    RETURN QUERY
+    SELECT EXTRACT(YEAR FROM m.first_public)::numeric AS year,
+        _original AS is_original,
+        COUNT(EXTRACT(YEAR FROM m.first_public)) AS total,
+        ROUND(AVG(s.total_bp)::numeric,0) AS total_bp,
+        ROUND(AVG(s.coverage)::numeric,2) AS coverage,
+        ROUND(AVG(s.read_total)::numeric,0) AS read_total,
+        ROUND(AVG(s.read_min)::numeric,0) AS read_min,
+        ROUND(AVG(s.read_mean)::numeric,0) AS read_mean,
+        ROUND(AVG(s.read_std)::numeric,2) AS read_std,
+        ROUND(AVG(s.read_median)::numeric,0) AS read_median,
+        ROUND(AVG(s.read_max)::numeric,0) AS read_max,
+        ROUND(AVG(s.read_25th)::numeric,0) AS read_25th,
+        ROUND(AVG(s.read_75th)::numeric,0) AS read_75th,
+        ROUND(AVG(s.qual_mean)::numeric,2) AS qual_mean,
+        ROUND(AVG(s.qual_std)::numeric,2) AS qual_std,
+        ROUND(AVG(s.qual_median)::numeric,2) AS qual_median,
+        ROUND(AVG(s.qual_25th)::numeric,2)  AS qual_25th,
+        ROUND(AVG(s.qual_75th)::numeric,2) AS qual_75th
+    FROM sample_metadata m
+    LEFT JOIN sequence_stat s
+    ON s.sample_id=m.sample_id
+    WHERE s.is_original=_original
+    GROUP BY year 
+    ORDER BY year ASC;
+END
+$func$  LANGUAGE plpgsql;
+
+```
