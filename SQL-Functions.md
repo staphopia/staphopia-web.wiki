@@ -155,11 +155,11 @@ BEGIN
         LIMIT _limit;
     ELSE
         RETURN QUERY
-        SELECT m.st_stripped, count(m.st_stripped)
-        FROM mlst_srst2 m
-        WHERE is_exact=True 
-        GROUP BY st_stripped 
-        ORDER BY count DESC 
+        SELECT st, count(st)
+        FROM mlst_mlst m
+        WHERE version_id=1
+        GROUP BY st
+        ORDER BY count DESC
         LIMIT _limit;
     END IF;
 
