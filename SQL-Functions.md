@@ -64,7 +64,7 @@ Returns the sequencing center and count of samples.
 ###### Function Code
 
 ```
-CREATE OR REPLACE FUNCTION top_sequencing_centers(_published boolean default FALSE)
+CREATE OR REPLACE FUNCTION top_sequencing_centers(_limit int default 10, _published boolean default FALSE)
     RETURNS TABLE (
         sequencing_center   text,
         count   bigint
@@ -83,18 +83,19 @@ BEGIN
         ) sm
         ON sm.center_name=cn.ena_name
         GROUP BY cn.name
-        ORDER BY center_count DESC;
+        ORDER BY center_count DESC
+        LIMIT _limit;
    ELSE
-       RETURN QUERY
-       SELECT cn.name, count(cn.name) as center_count
-       FROM ena_centernames cn
-       RIGHT JOIN (SELECT s.center_name
-                   FROM ena_experiment s) sm
-       ON sm.center_name=cn.ena_name
-       GROUP BY cn.name
-       ORDER BY center_count DESC;
+        RETURN QUERY
+        SELECT cn.name, count(cn.name) AS center_count
+        FROM (
+          SELECT metadata->>'center_name' AS name
+          FROM sample_metadata
+        ) cn
+        GROUP BY cn.name
+        ORDER BY center_count DESC
+        LIMIT _limit;
    END IF;
-
 END
 $func$  LANGUAGE plpgsql;
 ```
