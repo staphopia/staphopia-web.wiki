@@ -147,17 +147,21 @@ CREATE OR REPLACE FUNCTION top_sequence_types(_limit int default 10, _published 
 BEGIN
     IF _published = TRUE THEN
         RETURN QUERY
-        SELECT m.st_stripped, count(m.st_stripped)
-        FROM mlst_srst2 m
-        WHERE is_exact=True AND sample_id IN (SELECT id FROM sample_sample WHERE is_published=TRUE)
-        GROUP BY st_stripped 
-        ORDER BY count DESC 
+        SELECT st, count(st)
+        FROM mlst_mlst m
+        LEFT JOIN sample_sample s
+        ON s.id=m.sample_id
+        WHERE version_id=1 AND s.is_public=TRUE AND s.is_published=TRUE
+        GROUP BY st
+        ORDER BY count DESC
         LIMIT _limit;
     ELSE
         RETURN QUERY
         SELECT st, count(st)
         FROM mlst_mlst m
-        WHERE version_id=1
+        LEFT JOIN sample_sample s
+        ON s.id=m.sample_id
+        WHERE version_id=1 AND s.is_public=TRUE
         GROUP BY st
         ORDER BY count DESC
         LIMIT _limit;
