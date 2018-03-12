@@ -151,7 +151,7 @@ BEGIN
         FROM mlst_mlst m
         LEFT JOIN sample_sample s
         ON s.id=m.sample_id
-        WHERE version_id=1 AND s.is_public=TRUE AND s.is_published=TRUE
+        WHERE version_id=1 AND s.is_public=TRUE AND s.is_published=TRUE AND m.st > 0
         GROUP BY st
         ORDER BY count DESC
         LIMIT _limit;
@@ -161,7 +161,7 @@ BEGIN
         FROM mlst_mlst m
         LEFT JOIN sample_sample s
         ON s.id=m.sample_id
-        WHERE version_id=1 AND s.is_public=TRUE
+        WHERE version_id=1 AND s.is_public=TRUE AND m.st > 0
         GROUP BY st
         ORDER BY count DESC
         LIMIT _limit;
